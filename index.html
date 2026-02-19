@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuilhermeT_e_AnaT 💍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background: radial-gradient(circle at top, #1a0000, #000);
+    color:white;
+    font-family:'Playfair Display', serif;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+.container{
+    padding:30px 20px;
+}
+
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:48px;
+    color:#ff4d6d;
+    margin-top:40px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.frase{
+    font-size:20px;
+    margin-top:20px;
+    font-style:italic;
+    opacity:0;
+    animation: fadeIn 3s forwards 1s;
+}
+
+.contador{
+    margin-top:20px;
+    font-size:18px;
+    color:#ffb3c1;
+}
+
+.mensagem{
+    margin-top:30px;
+    font-size:18px;
+    line-height:1.6;
+    opacity:0;
+    animation: fadeIn 3s forwards 2s;
+}
+
+button{
+    margin-top:40px;
+    padding:15px 25px;
+    font-size:18px;
+    background:#ff4d6d;
+    border:none;
+    border-radius:30px;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,0,0,0.5);
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 30px rgba(255,0,0,0.8);
+}
+
+.final{
+    display:none;
+    margin-top:40px;
+    font-size:22px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Corações */
+.heart{
+    position:fixed;
+    color:#ff4d6d;
+    animation: float 6s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(100vh); opacity:1;}
+    to{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Guilherme ❤️ Ana</h1>
+
+<div class="frase">
+"O amor não se vê com os olhos, mas sim com o coração"
+</div>
+
+<div class="contador" id="contador"></div>
+
+<div class="mensagem">
+Espero que nesse simples gesto, mas verdadeiro, você possa ver o quanto eu amo você e o quão importante você é na minha vida e no meu futuro!
+</div>
+
+<button onclick="pedido()">💍 Aceita viver para sempre comigo?</button>
+
+<div class="final" id="final">
+Eu prometo te amar todos os dias da minha vida.  
+Que essa seja apenas a primeira de muitas eternidades ao seu lado. 💖  
+<br><br>
+Vamos até o nosso quarto para a segunda parte do seu presente? 😌✨
+</div>
+
+</div>
+
+<!-- Música -->
+<iframe width="0" height="0" 
+src="https://www.youtube.com/embed/JwNmNoWrz70?autoplay=1&loop=1&playlist=JwNmNoWrz70"
+frameborder="0" allow="autoplay"></iframe>
+
+<script>
+
+// CONTADOR
+function atualizarContador(){
+    const inicio = new Date("2023-03-14T00:00:00");
+    const agora = new Date();
+
+    let anos = agora.getFullYear() - inicio.getFullYear();
+    let meses = agora.getMonth() - inicio.getMonth();
+    let dias = agora.getDate() - inicio.getDate();
+    let horas = agora.getHours() - inicio.getHours();
+
+    if(horas<0){horas+=24; dias--;}
+    if(dias<0){
+        meses--;
+        const ultimoMes=new Date(agora.getFullYear(), agora.getMonth(),0);
+        dias+=ultimoMes.getDate();
+    }
+    if(meses<0){meses+=12; anos--;}
+
+    document.getElementById("contador").innerHTML=
+    `Estamos juntos há ${anos} anos, ${meses} meses, ${dias} dias e ${horas} horas ❤️`;
+}
+setInterval(atualizarContador,1000);
+atualizarContador();
+
+// Pedido
+function pedido(){
+    document.getElementById("final").style.display="block";
+}
+
+// Corações
+function criarCoracao(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(criarCoracao,300);
+
+</script>
+
+</body>
+</html>
